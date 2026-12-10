@@ -1,0 +1,28 @@
+
+name: Build Kenzan Launcher
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Download source
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Build launcher
+        working-directory: launcher
+        run: cargo build --release --target x86_64-pc-windows-msvc
+
+      - name: Upload launcher
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kenzan-Launcher-Windows
+          path: launcher/target/x86_64-pc-windows-msvc/release/kenzan-launcher.exe
