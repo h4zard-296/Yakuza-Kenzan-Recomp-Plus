@@ -215,6 +215,8 @@ impl Layout {
             ("PS3_NATIVE_JOBS", "0".into()),
             ("PS3_SPU_WAKE_DEFER", "0".into()),
             ("SPU_PUTLLC_WHY", "1".into()),
+            ("SPU_ATOM_EA", "48305880".into()),
+            ("SPU_ATOM_EA_MAX", "200".into()),
             ("PS3_NATIVE_CULL", "0".into()),
             ("PS3_NATIVE_ANIM", "0".into()),
             ("KZ_FLIPMARK", "1".into()),
