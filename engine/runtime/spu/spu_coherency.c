@@ -884,6 +884,19 @@ static void notify_spus(uint32_t line)
     for (int i = 0; i < hi; i++) {
         spu_context* c = __atomic_load_n(&s_coh_ctxs[i], __ATOMIC_ACQUIRE);
         if (!c) continue;
+if (line == 0x48305880u) {
+    static _Atomic unsigned int diag_n;
+    unsigned int n = __atomic_add_fetch(
+        &diag_n, 1u, __ATOMIC_RELAXED);
+
+    if (n <= 100) {
+        fprintf(stderr,
+            "[kenzan-coh] line=%08X slot=%d ctx=%p "
+            "spu=%X img=%d valid=%d resv=%08X\n",
+            line, i, (void*)c, c->spu_id, c->image_id,
+            SPU_RESV_VALID(c), (unsigned)SPU_RESV_EA(c));
+    }
+}
         if (spu_resv_break(c, line)) {        /* lost: PUTLLC must fail */
             spu_ev_raise(c, SPU_EVENT_LR);
             /* SPU_PUTLLC_WHY=1: name the agent that killed it. A PUTLLC that
