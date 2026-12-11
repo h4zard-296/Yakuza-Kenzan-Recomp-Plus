@@ -27,6 +27,7 @@ jobs:
               python3
               pkg-config
               SDL2
+              xorg.libX11
               vulkan-headers
               vulkan-loader
               glslang
