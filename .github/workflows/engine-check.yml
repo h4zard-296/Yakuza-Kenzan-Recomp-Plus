@@ -1,0 +1,54 @@
+
+name: Engine Compile Check
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          path: repo
+
+      - name: Create Nix environment
+        run: |
+          cat > shell.nix <<'EOF'
+          { pkgs ? import <nixpkgs> {} }:
+          pkgs.mkShell {
+            packages = with pkgs; [
+              cmake
+              ninja
+              clang
+              lld
+              python3
+              pkg-config
+              SDL2
+              vulkan-headers
+              vulkan-loader
+              glslang
+              zlib
+              libusb1
+              libudev-zero
+            ];
+          }
+          EOF
+
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@main
+
+      - name: Build engine
+        working-directory: repo
+        run: |
+          mkdir -p work/logs
+          nix-shell ../shell.nix --run "tools/build.sh engine"
+
+      - name: Upload engine executable
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kenzan-Linux-Engine-Check
+          path: repo/work/build/KenzanRecomp
