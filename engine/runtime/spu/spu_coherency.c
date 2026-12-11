@@ -885,7 +885,7 @@ static void notify_spus(uint32_t line)
         spu_context* c = __atomic_load_n(&s_coh_ctxs[i], __ATOMIC_ACQUIRE);
         if (!c) continue;
 if (line == 0x48305880u) {
-    static _Atomic unsigned int diag_n;
+    static unsigned int diag_n;
     unsigned int n = __atomic_add_fetch(
         &diag_n, 1u, __ATOMIC_RELAXED);
 
